@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Un mensaje para ti 💌</title>
+
+<style>
+body {
+  margin: 0;
+  height: 100vh;
+  font-family: 'Poppins', sans-serif;
+  background: #f5f5f5;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.screen {
+  display: none;
+  text-align: center;
+  animation: fadeIn 0.8s ease;
+}
+
+.screen.active {
+  display: block;
+}
+
+.clickable {
+  cursor: pointer;
+  transition: transform 0.3s;
+}
+
+.clickable:hover {
+  transform: scale(1.1);
+}
+
+.icon {
+  font-size: 120px;
+  margin-bottom: 20px;
+}
+
+.text {
+  font-size: 22px;
+  color: #333;
+}
+
+/* Carta */
+.letter {
+  background: #fffdf5;
+  padding: 30px;
+  max-width: 500px;
+  border-radius: 10px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+  font-family: 'Dancing Script', cursive;
+  font-size: 24px;
+  line-height: 1.5;
+  color: #444;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+</style>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins&family=Dancing+Script&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<!-- Pantalla 1: Cartero -->
+<div class="screen active">
+  <div class="icon clickable" onclick="nextScreen()">📬</div>
+  <div class="text">El cartero llegó…<br>Tienes un paquete</div>
+</div>
+
+<!-- Pantalla 2: Caja -->
+<div class="screen">
+  <div class="icon clickable" onclick="nextScreen()">📦</div>
+  <div class="text">Haz clic para abrir la caja</div>
+</div>
+
+<!-- Pantalla 3: Sobre -->
+<div class="screen">
+  <div class="icon clickable" onclick="nextScreen()">✉️</div>
+  <div class="text">Dentro hay algo para ti</div>
+</div>
+
+<!-- Pantalla 4: Carta -->
+<div class="screen">
+  <div class="letter">
+    Querida ana:<br><br>
+    Este no es solo un mensaje, es un abrazo escondido en palabras.
+    Quiero darte las fracias por todo lo que tuvimos, por todo tu amor.
+    Aun te quiero y quiero que lo intentemos otra vez.<br><br>
+    Feliz navidad 💗<br>
+    Con todo mi cariño.
+  </div>
+</div>
+
+<script>
+let current = 0;
+const screens = document.querySelectorAll('.screen');
+
+function nextScreen() {
+  screens[current].classList.remove('active');
+  current++;
+  if (current < screens.length) {
+    screens[current].classList.add('active');
+  }
+}
+</script>
+
+</body>
+</html>
